@@ -1,0 +1,38 @@
+The [tcrypt](https://www.kernelconfig.io/config_crypto_test) module contains
+test and benchmark scripts for some cryptographic algorithms (which are exposed as kernel modules).
+
+
+## Before compilation
+
+Use `make menuconfig` to enable the tcrypt module under the Cryptography option.
+Alternatively, setting `CONFIG_CRYPTO_TEST=m` in the `.config` file works too.
+
+## After compilation
+
+Run the kernel using [virtme](https://github.com/amluto/virtme):
+
+```sh
+$ virtme-run --kimg ./arch/x86_64/boot/bzImage
+```
+
+Once it's loaded, a shell terminal prompts, and there run:
+
+```sh
+$ insmod <PATH to LINUX>/crypto/tcrypt.ko mode=300 alg=sha256-generic
+$ insmod <PATH to LINUX>/crypto/tcrypt.ko mode=300 alg=sha256-hacl
+```
+
+where:
+ - `mode=300` tells tcrypt to pick a hash function by name.
+ - `alg=<name>-<variant>` tells tcrypt to look for the algorithm `<name>` that is provided by the `<variant>` implementation.
+
+To see the results of testing, run `$ dmesg`.
+The output looks something like this:
+
+```sh
+root@(none): # insmod ./linux/crypto/tcrypt.ko mode=300 alg=sha256-generic
+[   62.122941] tcrypt: testing speed of async sha256-generic (sha256-generic)
+[   62.123244] tcrypt: test  0 (   16 byte blocks,   16 bytes per update,   1 updates):    668 cycles/operation,   41 cycles/byte
+[   62.123725] tcrypt: test  1 (   64 byte blocks,   16 bytes per update,   4 updates):   1252 cycles/operation,   19 cycles/byte
+[   62.124205] tcrypt: test  2 (   64 byte blocks,   64 bytes per update,   1 updates):   1192 cycles/operation,   18 cycles/byte
+```
