@@ -42,7 +42,7 @@ It is expected that this is an easy rebase (merge strategy), because the
 contributed files will barely touch the kernel code.
 Thus, we aim for a linear history.
 
-```txt
+```
                             o
                             | <- hacl-hash (commits)
 o                           | <- cf-zeta (commit)
