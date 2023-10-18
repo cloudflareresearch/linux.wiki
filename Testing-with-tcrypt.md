@@ -25,6 +25,7 @@ $ insmod <PATH to LINUX>/crypto/tcrypt.ko mode=300 alg=sha256-hacl
 where:
  - `mode=300` tells tcrypt to pick a hash function by name.
  - `alg=<name>-<variant>` tells tcrypt to look for the algorithm `<name>` that is provided by the `<variant>` implementation.
+ - `sec=<N>` when N>0, it measures the primitive for a period of N seconds, and reports opers/sec. When N=0, it measures clock cycles.
 
 To see the results of testing, run `$ dmesg`.
 The output looks something like this:
