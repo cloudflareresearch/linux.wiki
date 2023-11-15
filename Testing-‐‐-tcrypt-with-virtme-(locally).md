@@ -2,10 +2,25 @@ The [tcrypt](https://www.kernelconfig.io/config_crypto_test) module contains
 test and benchmark scripts for some cryptographic algorithms (which are exposed as kernel modules).
 
 
-## Before compilation
+## Linux Compilation
 
-Use `make menuconfig` to enable the tcrypt module under the Cryptography option.
-Alternatively, setting `CONFIG_CRYPTO_TEST=m` in the `.config` file works too.
+Enable the tcrypt module.
+Either running `make menuconfig` and selecting under the Cryptography option.
+Or, setting `CONFIG_CRYPTO_TEST=m` in the `.config` file works too.
+
+```sh
+$ make defconfig
+$ echo "CONFIG_CRYPTO_TEST=m" >> .config
+$ make ARCH=x86_64
+```
+
+## Virtme
+
+[virtme](https://github.com/amluto/virtme) is a wrapper of QEMU that 
+allows to run the Linux kernel.
+
+- How to stop virtme?
+  Ctrl-a x
 
 ## After compilation
 
@@ -37,3 +52,10 @@ root@(none): # insmod ./linux/crypto/tcrypt.ko mode=300 alg=sha256-generic
 [   62.123725] tcrypt: test  1 (   64 byte blocks,   16 bytes per update,   4 updates):   1252 cycles/operation,   19 cycles/byte
 [   62.124205] tcrypt: test  2 (   64 byte blocks,   64 bytes per update,   1 updates):   1192 cycles/operation,   18 cycles/byte
 ```
+
+To stop the running instance, execute 
+
+```sh
+$ poweroff -f
+```
+
