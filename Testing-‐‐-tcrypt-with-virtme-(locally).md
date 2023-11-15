@@ -5,7 +5,13 @@ test and benchmark scripts for some cryptographic algorithms (which are exposed 
 ## Linux Compilation
 
 Enable the tcrypt module.
-Either running `make menuconfig` and selecting under the Cryptography option.
+Either running `make menuconfig` and selecting under the menu option
+```
+└ Cryptography API
+  └ Crypto core or helper
+    └ <M> Testing Module
+```
+
 Or, setting `CONFIG_CRYPTO_TEST=m` in the `.config` file works too.
 
 ```sh
