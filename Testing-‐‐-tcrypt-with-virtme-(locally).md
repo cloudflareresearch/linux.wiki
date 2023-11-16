@@ -41,7 +41,8 @@ $ pip install .
 Run the kernel using [virtme](https://github.com/amluto/virtme):
 
 ```sh
-$ virtme-run --kimg ./arch/x86_64/boot/bzImage
+$ cd <PATH TO LINUX>
+$ virtme-run --kdir . --mods=auto
 ```
 
 Once it's loaded, a shell terminal prompts, and there run:
