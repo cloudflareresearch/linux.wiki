@@ -25,7 +25,15 @@ $ make ARCH=x86_64
 [virtme](https://github.com/amluto/virtme) is a wrapper of QEMU that 
 allows to run the Linux kernel.
 
-- How to stop virtme?
+**How to install virtme?**
+
+```sh
+$ git clone https://git.kernel.org/pub/scm/utils/kernel/virtme/virtme.git
+$ cd virtme
+$ pip install .
+```
+
+**How to stop virtme?**
   Ctrl-a x
 
 ## After compilation
