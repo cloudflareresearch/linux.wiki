@@ -59,3 +59,14 @@ $ make -C zeta lint FILES="/crypto/sha256_generic.c /crypto/sha512_generic.c"
 
 Pass in `FILES` the files to be linted. Note the leading `/` (slash), which
 indicates the position of the files with respect to the kernel source code.
+
+## License Identifiers
+
+Include SPDX identifiers in code. See [full reference](https://docs.kernel.org/process/license-rules.html) for more details. For example, for code under dual license GPL *_OR_* MIT, it should be included the following lines:
+
+For header (.h) files: `/* SPDX-License-Identifier: GPL-2.0 OR MIT */`
+
+For source (.c) files: `// SPDX-License-Identifier: GPL-2.0 OR MIT`
+
+For module files: `MODULE_LICENSE("Dual MIT/GPL");`
+
