@@ -2,10 +2,10 @@
 
 **Why:** Helps to iterate locally on changes before submitting a Pull Request 
 
-## Plan
+## Pre-requisites
 
-1. Read the `Testing ‐‐ tcrypt in Github Action (remotely)` first.
-1. Using `act` tool that allows to run a Github action locally.
+1. Read the [Testing ‐‐ tcrypt in Github Action (remotely)](https://github.com/cloudflareresearch/linux/wiki/Testing-%E2%80%90%E2%80%90-tcrypt-in-Github-Action-(remotely)) page first.
+1. Install `act` tool, which allows to run a Github action locally.
 1. Similar execution as in the cloud, but some minor issues need to be addressed.
 
 ### Act 
@@ -43,7 +43,7 @@ Then, it always compiles the kernel. Depending on the number of cores this can r
 
 The output of act should be similar to what the Github action does in the cloud. The file that is produced as an artifact is saved in the path indicated. Note that the file could be GZIP compressed.
 
-### Known Issues
+## Known Issues
 
 #### Docker Image
 The `catthehacker/ubuntu:act-22.04` image does not have the basic compiling tools (flex, bison, etc.) required by the kernel, so the github workflow starts by installing them. No issue so far, unless the kernel requires a different tool in the future.
